@@ -33,4 +33,5 @@ Il est conçu pour être **modulaire** et **évolutif**, afin de faciliter la cr
 ---
 
 ## 📜 Licence
-Ce dépôt est destiné à un usage **interne et professionnel** uniquement.
+Ce dépôt est destiné à un usage **interne et professionnel** uniquement, distribué sous **licence MIT**.
+Veuillez consulter le fichier [LICENSE](LICENSE) à la racine de ce dépôt pour tous les détails.
