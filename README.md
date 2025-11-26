@@ -6,8 +6,8 @@ Ce dépôt centralise le code, la documentation, les outils et les expérimentat
 ---
 
 ## 🧭 Aperçu
-Ce dépôt constitue la base de mes activités de développement.  
-Il est conçu pour être **modulaire** et **évolutif**, afin de faciliter la création, l’itération et la maintenance de mes agents.
+Ce dépôt constitue la base de mes développements.  
+Il est conçu pour être **modulaire** et **évolutif**, afin de faciliter la création, l’itération et la maintenance de mes scripts.
 
 ---
 
