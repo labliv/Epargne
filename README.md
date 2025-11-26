@@ -26,5 +26,11 @@ Il est conçu pour être **modulaire** et **évolutif**, afin de faciliter la cr
 
 ---
 
+## 🖼️ Aperçu du fichier épargne 
+<img width="1939" height="1216" alt="image" src="https://github.com/user-attachments/assets/89ae97b7-f560-4dc4-8a41-993974afff14" />
+<img width="2520" height="1025" alt="image" src="https://github.com/user-attachments/assets/ceb11128-4076-4581-8fc0-70849d0b05f0" />
+
+---
+
 ## 📜 Licence
 Ce dépôt est destiné à un usage **interne et professionnel** uniquement.
