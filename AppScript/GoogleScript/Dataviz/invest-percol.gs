@@ -1,12 +1,11 @@
-
-// OR
-// MONTANT
-// Ouvre la fenêtre HTML pour saisir les montants
-function Montant_OR() {
+// PERCOL
+// ACHAT
+// Ouvre la fenêtre HTML pour saisir le montant total des achats
+function Achat_PERCOL() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_OR");
+  var plage = ss.getRangeByName("lst_PERCOL");
   if (!plage) {
-    SpreadsheetApp.getUi().alert("Plage nommée OR introuvable !");
+    SpreadsheetApp.getUi().alert("Plage nommée PERCOL introuvable !");
     return;
   }
 
@@ -21,17 +20,17 @@ function Montant_OR() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("OR_montant");
+  var template = HtmlService.createTemplateFromFile("Inv_PERCOL_mt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
   SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total achat");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_montant_OR(data) {
+function appliquer_achat_PERCOL(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_OR");
-  if (!plage) throw new Error("Plage OR introuvable !");
+  var plage = ss.getRangeByName("lst_PERCOL");
+  if (!plage) throw new Error("Plage PERCOL introuvable !");
 
   var valeurs = plage.getValues();
   var entetes = valeurs[0]; 
@@ -59,11 +58,11 @@ function appliquer_montant_OR(data) {
 
 // QUANTITE
 // Ouvre la fenêtre HTML pour saisir les montants
-function Quantite_OR() {
+function Quantite_PERCOL() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_OR");
+  var plage = ss.getRangeByName("lst_PERCOL");
   if (!plage) {
-    SpreadsheetApp.getUi().alert("Plage nommée OR introuvable !");
+    SpreadsheetApp.getUi().alert("Plage nommée PERCOL introuvable !");
     return;
   }
 
@@ -78,30 +77,38 @@ function Quantite_OR() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("OR_quantite");
+  var template = HtmlService.createTemplateFromFile("Inv_PERCOL_qt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
-  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation quantité");
+  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total quantité");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_quantite_OR(data) {
+function appliquer_quantite_PERCOL(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_OR");
-  if (!plage) throw new Error("Plage OR introuvable !");
+  var plage = ss.getRangeByName("lst_PERCOL");
+  if (!plage) throw new Error("Plage PERCOL introuvable !");
 
   var valeurs = plage.getValues();
   var entetes = valeurs[0]; 
   var colValeur = entetes.indexOf("Valeur");
   var colTotal = entetes.indexOf("Quantité");
 
+  // On va stocker uniquement les nouvelles valeurs de la colonne "Total achat"
+  var majColonne = [];
+
   for (var i = 1; i < valeurs.length; i++) {
     var nom = valeurs[i][colValeur];
     var item = data.find(d => d.nom === nom);
+
     if (item) {
-      valeurs[i][colTotal] += item.montant; // ajoute au total existant
+      majColonne.push([item.montant]); // remplace
+    } else {
+      majColonne.push([valeurs[i][colTotal]]); // garde l’existant
     }
   }
 
-  plage.setValues(valeurs);
+  // On écrit seulement dans la colonne "Total achat"
+  var plageColonne = plage.offset(1, colTotal, majColonne.length, 1);
+  plageColonne.setValues(majColonne);
 }

@@ -1,11 +1,11 @@
-// PEA
-// MONTANT
-// Ouvre la fenêtre HTML pour saisir les montants
-function Montant_PEA() {
+// PER-O
+// ACHAT
+// Ouvre la fenêtre HTML pour saisir le montant total des achats
+function Achat_PERO() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_PEA");
+  var plage = ss.getRangeByName("lst_PERO");
   if (!plage) {
-    SpreadsheetApp.getUi().alert("Plage nommée CTO introuvable !");
+    SpreadsheetApp.getUi().alert("Plage nommée PERO introuvable !");
     return;
   }
 
@@ -20,17 +20,17 @@ function Montant_PEA() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("PEA_montant");
+  var template = HtmlService.createTemplateFromFile("Inv_PERO_mt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
   SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total achat");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_montant_PEA(data) {
+function appliquer_achat_PERO(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_PEA");
-  if (!plage) throw new Error("Plage PEA introuvable !");
+  var plage = ss.getRangeByName("lst_PERO");
+  if (!plage) throw new Error("Plage PERO introuvable !");
 
   var valeurs = plage.getValues();
   var entetes = valeurs[0]; 
@@ -58,11 +58,11 @@ function appliquer_montant_PEA(data) {
 
 // QUANTITE
 // Ouvre la fenêtre HTML pour saisir les montants
-function Quantite_PEA() {
+function Quantite_PERO() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_PEA");
+  var plage = ss.getRangeByName("lst_PERO");
   if (!plage) {
-    SpreadsheetApp.getUi().alert("Plage nommée PEA introuvable !");
+    SpreadsheetApp.getUi().alert("Plage nommée PERO introuvable !");
     return;
   }
 
@@ -77,24 +77,24 @@ function Quantite_PEA() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("PEA_quantite");
+  var template = HtmlService.createTemplateFromFile("Inv_PERO_qt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
-  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation quantité");
+  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total quantité");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_quantite_PEA(data) {
+function appliquer_quantite_PERO(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var plage = ss.getRangeByName("lst_PEA");
-  if (!plage) throw new Error("Plage PEA introuvable !");
+  var plage = ss.getRangeByName("lst_PERO");
+  if (!plage) throw new Error("Plage PERO introuvable !");
 
   var valeurs = plage.getValues();
   var entetes = valeurs[0]; 
   var colValeur = entetes.indexOf("Valeur");
-  var colQuantite = entetes.indexOf("Quantité");
+  var colTotal = entetes.indexOf("Quantité");
 
-  // On prépare uniquement les nouvelles valeurs pour la colonne Quantité
+  // On va stocker uniquement les nouvelles valeurs de la colonne "Total achat"
   var majColonne = [];
 
   for (var i = 1; i < valeurs.length; i++) {
@@ -102,13 +102,13 @@ function appliquer_quantite_PEA(data) {
     var item = data.find(d => d.nom === nom);
 
     if (item) {
-      majColonne.push([item.montant]); // remplace directement
+      majColonne.push([item.montant]); // remplace
     } else {
-      majColonne.push([valeurs[i][colQuantite]]); // garde l’existant
+      majColonne.push([valeurs[i][colTotal]]); // garde l’existant
     }
   }
 
-  // On écrit uniquement dans la colonne Quantité
-  var plageColonne = plage.offset(1, colQuantite, majColonne.length, 1);
+  // On écrit seulement dans la colonne "Total achat"
+  var plageColonne = plage.offset(1, colTotal, majColonne.length, 1);
   plageColonne.setValues(majColonne);
 }

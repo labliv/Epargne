@@ -1,7 +1,7 @@
 // PEE
-// MONTANT
-// Ouvre la fenêtre HTML pour saisir les montants
-function Montant_PEE() {
+// ACHAT
+// Ouvre la fenêtre HTML pour saisir le montant total des achats
+function Achat_PEE() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var plage = ss.getRangeByName("lst_PEE");
   if (!plage) {
@@ -20,14 +20,14 @@ function Montant_PEE() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("PEE_montant");
+  var template = HtmlService.createTemplateFromFile("Inv_PEE_mt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
   SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total achat");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_montant_PEE(data) {
+function appliquer_achat_PEE(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var plage = ss.getRangeByName("lst_PEE");
   if (!plage) throw new Error("Plage PEE introuvable !");
@@ -56,9 +56,9 @@ function appliquer_montant_PEE(data) {
   plageColonne.setValues(majColonne);
 }
 
-// PRIX
+// QUANTITE
 // Ouvre la fenêtre HTML pour saisir les montants
-function Prix_PEE() {
+function Quantite_PEE() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var plage = ss.getRangeByName("lst_PEE");
   if (!plage) {
@@ -77,14 +77,14 @@ function Prix_PEE() {
   }
 
   // Prépare le template HTML
-  var template = HtmlService.createTemplateFromFile("PEE_prix");
+  var template = HtmlService.createTemplateFromFile("Inv_PEE_qt");
   template.valeurs = listeValeurs;
   var page = template.evaluate().setWidth(400).setHeight(400);
-  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation quantité");
+  SpreadsheetApp.getUi().showModalDialog(page, "Actualisation total quantité");
 }
 
 // Fonction appelée depuis le formulaire HTML
-function appliquer_prix_PEE(data) {
+function appliquer_quantite_PEE(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var plage = ss.getRangeByName("lst_PEE");
   if (!plage) throw new Error("Plage PEE introuvable !");
@@ -92,7 +92,7 @@ function appliquer_prix_PEE(data) {
   var valeurs = plage.getValues();
   var entetes = valeurs[0]; 
   var colValeur = entetes.indexOf("Valeur");
-  var colTotal = entetes.indexOf("Montant");
+  var colTotal = entetes.indexOf("Quantité");
 
   // On va stocker uniquement les nouvelles valeurs de la colonne "Total achat"
   var majColonne = [];

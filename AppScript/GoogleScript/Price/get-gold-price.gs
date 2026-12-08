@@ -33,12 +33,15 @@ function GetGoldData() {
         Logger.log("Pas de prime trouvée pour : " + name);
       }
 
-      const buyMatch = cardHtml.match(/bg-or[\s\S]*?<span[^>]*>([\d\s.,&nbsp;&#160;&#8239;\u00A0\u202F-]+) €<\/span>/i);
+      const buyMatch = cardHtml.match(
+      /Vous achetez[\s\S]*?([\d][\d\s.,&nbsp;  \u00A0\u202F]*)\s*€/i
+      );
       const buyPrice = toNumber(buyMatch && buyMatch[1]);
 
-      const sellMatch = cardHtml.match(/bg-argent[\s\S]*?<span[^>]*>([\d\s.,&nbsp;&#160;&#8239;\u00A0\u202F-]+) €<\/span>/i);
+      const sellMatch = cardHtml.match(
+        /Vous vendez[\s\S]*?([\d][\d\s.,&nbsp;  \u00A0\u202F]*)\s*€/i
+      );
       const sellPrice = toNumber(sellMatch && sellMatch[1]);
-
       return [name, cotationFR, prime, buyPrice, sellPrice];
     }
 
@@ -46,20 +49,23 @@ function GetGoldData() {
     const results = cardBlocks.map(parseCardBlock);
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName("CoursOr") || ss.insertSheet("CoursOr");
-    sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).clearContent();
+    const sheet = ss.getSheetByName("Referentiel IDs") || ss.insertSheet("Referentiel IDs");
+    const lastRow = sheet.getLastRow();
+      if (lastRow >= 5) {
+        sheet.getRange(5, 11, lastRow - 4, 5).clearContent();
+      }
 
 
-    sheet.getRange(1, 1, 1, 5).setValues([
-      ["Dénomination", "Cotation FR (€)", "Prime (%)", "Achetez à (€)", "Vendez à (€)"]
+    sheet.getRange(4, 11, 1, 5).setValues([
+      ["Dénomination", "Cotation FR (€)", "Prime (%)", "Vous Achetez", "Vous Vendez"]
     ]);
-    sheet.getRange(2, 1, results.length, 5).setValues(results);
+    sheet.getRange(5, 11, results.length, 5).setValues(results);
 
     // Formats
-    sheet.getRange(2, 2, results.length).setNumberFormat("#,##0.00");
-    sheet.getRange(2, 3, results.length).setNumberFormat("0.00%");
-    sheet.getRange(2, 4, results.length).setNumberFormat("#,##0.00");
-    sheet.getRange(2, 5, results.length).setNumberFormat("#,##0.00");
+    sheet.getRange(5, 12, results.length).setNumberFormat("#,##0.00");
+    sheet.getRange(5, 13, results.length).setNumberFormat("0.00%");
+    sheet.getRange(5, 14, results.length).setNumberFormat("#,##0.00");
+    sheet.getRange(5, 15, results.length).setNumberFormat("#,##0.00");
 
   } catch (e) {
     SpreadsheetApp.getUi().alert("Erreur : " + e.message);

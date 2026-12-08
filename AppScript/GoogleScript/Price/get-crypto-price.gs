@@ -2,12 +2,12 @@ function majCrypto() {
   var apiKey = 'bf58e26f-cd9b-4aae-ba85-0b39e2fa1fe3';
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Liste");
 
-  // On lit la colonne Y à partir de AB7
-  var symbolsRange = sheet.getRange("AB7:AB");
+  // On lit la colonne Y à partir de Z7
+  var symbolsRange = sheet.getRange("Z5:Z");
   var symbols = symbolsRange.getValues().flat().filter(String); // enlève les vides
 
   if (symbols.length === 0) {
-    SpreadsheetApp.getUi().alert("Aucun symbole trouvé à partir de AB7 !");
+    SpreadsheetApp.getUi().alert("Aucun symbole trouvé à partir de Z7 !");
     return;
   }
 
@@ -35,7 +35,7 @@ function majCrypto() {
     }
   });
 
-  // On écrit les résultats à partir de la colonne AB7
-  var targetRange = sheet.getRange(7, 29, output.length, output[0].length); // col 26 = Z
+  // On écrit les résultats à partir de la colonne Z7
+  var targetRange = sheet.getRange(5, 27, output.length, output[0].length); // col 26 = Z
   targetRange.setValues(output);
 }

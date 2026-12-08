@@ -1,12 +1,3 @@
- // var url = 'https://query2.finance.yahoo.com/v8/finance/chart/0P0001BM48.F?symbol=0P0001BM48.F&period1=1733961600&period2=1734393600&interval=5d'
-/**
- * Fetches the closing price for a Yahoo Finance symbol on a specific date.
- *
- * @param {string} symbol The Yahoo Finance ticker symbol (e.g., "0P00008W4T.F").
- * @param {Date} date The target date (e.g., a cell reference like A2).
- * @return {number} The closing price, or an error message if not found.
- * @customfunction
- */
 function checkDataStructure(result) {
     // 1. Check if the 'result' object is falsy (null, undefined, etc.)
     if (!result) {
