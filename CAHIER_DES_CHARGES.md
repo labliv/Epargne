@@ -53,9 +53,9 @@ Une application web qui appelle l'API et affiche les données réelles.
 - [ ] Filtres et périodes personnalisées
 - [ ] Alertes / notifications (si pertinent)
 
-## 🧭 Organisation des écrans
+## 🧭 Organisation des pages
 
-Les écrans de l'appli sont **indépendants des onglets de l'API** : les 4 onglets sont la source de données, les écrans sont organisés par besoin de l'utilisateur. Principe : un écran = une question que l'utilisateur se pose.
+Les pages de l'appli sont **indépendants des onglets de l'API** : les 4 onglets sont la source de données, les pages sont organisés par besoin de l'utilisateur. Principe : un pages = une question que l'utilisateur se pose.
 
 Premier découpage de référence (à ajuster au fil des jalons) :
 
