@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        background: #f4f6f8;
+      }
+      .container {
+        max-height: 1000px;
+        overflow-y: auto;      /* scroll vertical seulement */
+        overflow-x: hidden;    /* pas de scroll horizontal */
+        width: 100%;           /* s'adapte à la largeur de la fenêtre */
+        box-sizing: border-box; /* inclut padding dans la largeur */
+      }
+
+      .ligne {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-bottom: 10px;
+        width: 100%;           /* ne dépasse pas la largeur du container */
+        box-sizing: border-box;
+      }
+      input[type=number] {
+        flex: 1;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        text-align: right;
+        min-width: 0;           /* permet au flex de rétrécir si besoin */
+      }
+
+      label {
+        flex: 2;
+        font-weight: 500;
+        color: #444;
+      }
+      button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        background: #1e88e5;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #1565c0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <form id="renfortForm">
+        <? for (var i = 0; i < valeurs.length; i++) { ?>
+          <div class="ligne">
+            <label><?= valeurs[i] ?> :</label>
+            <input type="number" step="0.01" data-nom="<?= valeurs[i] ?>" value="">
+          </div>
+        <? } ?>
+        <button type="button" onclick="envoyer()">Valider</button>
+      </form>
+    </div>
+
+    <script>
+      function envoyer() {
+        const inputs = document.querySelectorAll('input[data-nom]');
+        const data = Array.from(inputs)
+          .map(input => ({
+            nom: input.getAttribute('data-nom'),
+            montant: parseFloat(input.value)
+          }))
+          .filter(item => !isNaN(item.montant) && item.montant !== 0);
+
+        if (data.length === 0) {
+          alert("Aucun montant à ajouter !");
+          return;
+        }
+
+        google.script.run
+          .withSuccessHandler(() => google.script.host.close())
+          .appliquer_quantite_PME(data);
+      }
+    </script>
+  </body>
+</html>
